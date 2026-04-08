@@ -1,20 +1,15 @@
 #!/bin/bash
 
-# files 폴더 안의 모든 파일 순회
 for file in files/*; do
-    # 파일이 실제로 존재할 때만 실행 (빈 폴더 대비)
+ 
     [ -e "$file" ] || continue
 
-    # 파일 이름만 추출
     filename=$(basename "$file")
 
-    # 첫 글자 추출
     first_char=${filename:0:1}
 
-    # 소문자로 변환
     lower_char=$(echo "$first_char" | tr 'A-Z' 'a-z')
 
-    # a~z 인 경우에만 이동
     if [[ "$lower_char" =~ [a-z] ]]; then
         mv "$file" "$lower_char/"
     fi
